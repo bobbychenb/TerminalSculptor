@@ -8,6 +8,16 @@ SignalForge is a personal project for tracking market entry ideas with a lightwe
 - Provide configuration stubs for alerting/resurfacing entries later.
 - Keep everything offline-ready so work can happen during short windows.
 
+## CLI preview
+
+The CLI operates inside `src/cli.py` and is modeled after tools I have used when sketching ideas. It exposes three commands:
+
+- `add` — log a new idea with title, market, strength, and optional notes.
+- `list` — dump the recorded backlog so I remember what to revisit.
+- `config` — echo the current watcher phrase, threshold, and window so I can check context before journaling.
+
+All data lives under `data/ideas.json`, and there is an initial config file in `config/signalforge.yml`.
+
 ## Next Steps
 - Build the CLI scaffolding and configuration loader.
 - Add idea entry serialization and local history file layout.

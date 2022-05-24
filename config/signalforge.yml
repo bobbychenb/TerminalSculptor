@@ -1,0 +1,3 @@
+side_focus: retail-gpt
+alert_threshold: medium
+notify_window: evening
