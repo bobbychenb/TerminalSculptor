@@ -15,6 +15,7 @@ The CLI operates inside `src/cli.py` and is modeled after tools I have used when
 - `add` — log a new idea with title, market, strength, and optional notes.
 - `list` — dump the recorded backlog so I remember what to revisit.
 - `config` — echo the current watcher phrase, threshold, and window so I can check context before journaling.
+- `show` — peek at a recorded idea with full context, including creation time and notes, using the short `id` that `list` prints.
 
 All data lives under `data/ideas.json`, and there is an initial config file in `config/signalforge.yml`.
 

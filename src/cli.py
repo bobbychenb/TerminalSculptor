@@ -1,5 +1,6 @@
 import argparse
 import json
+import uuid
 from datetime import datetime
 from pathlib import Path
 from typing import Dict, List
@@ -25,6 +26,11 @@ def load_config() -> Dict[str, str]:
     return {line.split(":", 1)[0].strip(): line.split(":", 1)[1].strip() for line in pairs}
 
 
+def make_uuid() -> str:
+    """Provide a consistent identifier for every logged idea."""
+    return uuid.uuid4().hex[:8]
+
+
 def load_ideas() -> List[Dict]:
     """Read the idea dump that the CLI manipulates."""
     ensure_state()
@@ -45,6 +51,7 @@ def add_entry(args: argparse.Namespace) -> None:
         "strength": args.strength,
         "notes": args.notes or "",
         "created_at": datetime.utcnow().isoformat() + "Z",
+        "id": make_uuid(),
     }
     ideas.append(entry)
     save_ideas(ideas)
@@ -58,7 +65,7 @@ def list_entries(_: argparse.Namespace) -> None:
         print("No ideas recorded yet.")
         return
     for idea in ideas:
-        print("-", idea["title"], f"({idea['market']}, strength {idea['strength']})")
+        print("-", idea["title"], f"({idea['market']}, strength {idea['strength']})", f"id={idea.get('id', 'n/a')}")
 
 
 def show_config(_: argparse.Namespace) -> None:
@@ -67,6 +74,21 @@ def show_config(_: argparse.Namespace) -> None:
     print("Loaded context:")
     for key, value in cfg.items():
         print(f"  {key}: {value}")
+
+
+def show_entry(args: argparse.Namespace) -> None:
+    """Dump the detail for a previously logged idea."""
+    ideas = load_ideas()
+    idea = next((item for item in ideas if item.get("id") == args.id), None)
+    if not idea:
+        print("No idea found with id", args.id)
+        return
+    print(f"Title: {idea['title']}")
+    print(f"Market: {idea['market']}")
+    print(f"Strength: {idea['strength']}")
+    print(f"Notes: {idea['notes']}")
+    print(f"Captured: {idea['created_at']}")
+    print(f"ID: {idea['id']}")
 
 
 def make_parser() -> argparse.ArgumentParser:
@@ -78,9 +100,15 @@ def make_parser() -> argparse.ArgumentParser:
     add_parser.add_argument("--market", required=True)
     add_parser.add_argument("--strength", choices=["low", "medium", "high"], default="medium")
     add_parser.add_argument("--notes", help="Optional context or follow-up tasks.")
+    add_parser.set_defaults(func=add_entry)
 
-    subparsers.add_parser("list", help="List all stored ideas.")
-    subparsers.add_parser("config", help="Show how configuration is currently interpreted.")
+    list_parser = subparsers.add_parser("list", help="List all stored ideas.")
+    list_parser.set_defaults(func=list_entries)
+    show_parser = subparsers.add_parser("show", help="Describe a recorded idea in full.")
+    show_parser.add_argument("--id", required=True, help="The short idea identifier printed by `list`.")
+    show_parser.set_defaults(func=show_entry)
+    config_parser = subparsers.add_parser("config", help="Show how configuration is currently interpreted.")
+    config_parser.set_defaults(func=show_config)
     parser.set_defaults(func=lambda _: parser.print_help())
     return parser
 
