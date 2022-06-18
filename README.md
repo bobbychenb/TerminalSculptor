@@ -19,6 +19,10 @@ The CLI operates inside `src/cli.py` and is modeled after tools I have used when
 
 All data lives under `data/ideas.json`, and there is an initial config file in `config/signalforge.yml`.
 
+## Workflow sketch
+
+When working on SignalForge I run `src/cli.py add` during spare moments, then follow up with `python scripts/idea_report.py` while commuting to assess which market stories are catching momentum. The `config` command keeps the alert threshold visible so I can stay consistent, and `show` lets me revisit a specific riff before writing new notes.
+
 ## Next Steps
 - Build the CLI scaffolding and configuration loader.
 - Add idea entry serialization and local history file layout.
