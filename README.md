@@ -21,7 +21,7 @@ All data lives under `data/ideas.json`, and there is an initial config file in `
 
 ## Workflow sketch
 
-When working on SignalForge I run `src/cli.py add` during spare moments, then follow up with `python scripts/idea_report.py` while commuting to assess which market stories are catching momentum. The `config` command keeps the alert threshold visible so I can stay consistent, and `show` lets me revisit a specific riff before writing new notes.
+When working on SignalForge I run `src/cli.py add` during spare moments, then follow up with `python scripts/idea_report.py` while commuting to assess which market stories are catching momentum. The `config` command keeps the alert threshold visible so I can stay consistent, and `show` lets me revisit a specific riff before writing new notes. I keep `docs/usage.md` updated as a quick reference when I need to remind myself of the command order.
 
 ## Next Steps
 - Build the CLI scaffolding and configuration loader.
